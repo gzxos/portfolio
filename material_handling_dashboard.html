@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+<title>Material Handling Sales &amp; Marketing Dashboard — Ghifari Zaki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --black:        #0a0a0a;
+  --dark:         #1a1a1a;
+  --dark-2:       #2a2a2a;
+  --grey:         #6b6b6b;
+  --grey-light:   #e8e8e8;
+  --bg:           #f5f5f5;
+  --white:        #ffffff;
+  --border:       #e0e0e0;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --nav-h:        68px;
+  --max-w:        1100px;
+  --sec-pad:      5rem;
+  --r-sm:         6px;
+  --r-md:         12px;
+  --r-lg:         20px;
+  --shadow-sm:    0 1px 4px rgba(0,0,0,.08);
+  --shadow-md:    0 4px 20px rgba(0,0,0,.10);
+  --t:            0.25s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; transition: color var(--t); }
+ul { list-style: none; }
+
+.container { width: min(var(--max-w), 100% - 3rem); margin-inline: auto; }
+
+/* ─── NAVBAR ─── */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding-inline: 2rem;
+  z-index: 1101;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: background var(--t), border-color var(--t);
+}
+.navbar.scrolled { border-bottom-color: var(--border); background: rgba(245,245,245,.97); }
+.nav-logo { font-family: var(--font-display); font-size: 1.2rem; color: var(--black); letter-spacing: -.01em; }
+.nav-back {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .8rem; font-weight: 500; color: var(--grey);
+  transition: color var(--t);
+}
+.nav-back:hover { color: var(--black); }
+.nav-back i { font-size: .7rem; }
+
+/* ─── HERO ─── */
+.project-hero {
+  padding: calc(var(--nav-h) + 4rem) 0 4rem;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp .7s ease forwards .1s;
+}
+.project-tag {
+  display: inline-block;
+  font-size: .68rem; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--grey);
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 100px; padding: 4px 12px;
+  margin-bottom: 1.25rem;
+}
+.project-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 3.8rem);
+  font-weight: 400; line-height: 1.1;
+  color: var(--black); margin-bottom: 1rem;
+  letter-spacing: -.02em;
+}
+.project-hero .lead {
+  font-size: .95rem; line-height: 1.8;
+  color: var(--grey); max-width: 620px;
+  margin-bottom: 1.75rem;
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 1.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+}
+.meta-item { display: flex; flex-direction: column; gap: .2rem; }
+.meta-label { font-size: .65rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
+.meta-value { font-size: .85rem; font-weight: 600; color: var(--dark); }
+.note-box {
+  display: flex; gap: .75rem; align-items: flex-start;
+  max-width: 620px;
+  padding: .85rem 1rem;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: .78rem; line-height: 1.6; color: var(--grey);
+  margin-bottom: 1.75rem;
+}
+.note-box i { margin-top: .2rem; color: var(--dark-2); }
+.hero-btns { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .65rem 1.5rem;
+  border-radius: var(--r-sm); font-family: var(--font-body);
+  font-size: .82rem; font-weight: 600; letter-spacing: .02em;
+  cursor: pointer; border: 1.5px solid transparent;
+  transition: all var(--t);
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-dark { background: var(--black); color: var(--white); border-color: var(--black); }
+.btn-dark:hover { background: var(--dark-2); }
+.btn-outline { background: transparent; color: var(--black); border-color: var(--black); }
+.btn-outline:hover { background: var(--black); color: var(--white); }
+
+/* ─── DASHBOARD PREVIEW ─── */
+.dashboard-preview {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 0;
+  opacity: 0;
+  animation: fadeUp .7s ease forwards .25s;
+}
+.preview-label {
+  font-size: .68rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--grey); margin-bottom: 1.25rem;
+}
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+.shot {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--white);
+}
+.shot img { width: 100%; height: auto; display: block; }
+.shot figcaption {
+  padding: .6rem 1rem;
+  font-size: .75rem; font-weight: 600; color: var(--dark);
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+/* ─── KPI STRIP ─── */
+.kpi-section {
+  padding: var(--sec-pad) 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp .7s ease forwards .35s;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.kpi-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 1.5rem 1.25rem;
+  transition: box-shadow var(--t), transform var(--t);
+}
+.kpi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.kpi-label { font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); margin-bottom: .4rem; }
+.kpi-value { font-family: var(--font-display); font-size: 1.6rem; color: var(--black); line-height: 1.1; margin-bottom: .3rem; }
+.kpi-note { font-size: .72rem; color: var(--grey); }
+
+/* ─── SECTION COMMON ─── */
+.section-eyebrow { font-size: .7rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--grey); margin-bottom: .4rem; }
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 400; color: var(--black);
+  line-height: 1.2; margin-bottom: 2.5rem;
+}
+
+/* ─── DATA MODEL (POSTGRESQL) ─── */
+.model-section {
+  padding: var(--sec-pad) 0;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp .7s ease forwards .4s;
+}
+.model-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 3rem;
+  align-items: start;
+}
+.model-desc { font-size: .9rem; line-height: 1.8; color: var(--grey); }
+.model-desc p { margin-bottom: 1rem; }
+.model-desc strong { color: var(--dark); }
+.model-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.model-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.model-table thead tr { background: var(--bg); border-bottom: 1px solid var(--border); }
+.model-table th {
+  padding: .75rem 1rem; text-align: left;
+  font-size: .65rem; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--grey);
+}
+.model-table td {
+  padding: .65rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--dark); font-weight: 500;
+  vertical-align: top;
+}
+.model-table td:first-child { white-space: nowrap; font-family: var(--font-mono); font-size: .74rem; }
+.model-table td:last-child { color: var(--grey); font-weight: 400; }
+.model-table tr:last-child td { border-bottom: none; }
+.model-table tr:hover td { background: var(--bg); }
+
+/* ─── SQL ENGINEERING ─── */
+.sql-section {
+  padding: var(--sec-pad) 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp .7s ease forwards .42s;
+}
+.sql-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+.sql-points { display: flex; flex-direction: column; gap: 1.1rem; }
+.sql-point { display: flex; gap: .85rem; }
+.sql-point i { margin-top: .25rem; font-size: .9rem; color: var(--dark-2); width: 1.1rem; text-align: center; flex-shrink: 0; }
+.sql-point h3 { font-size: .86rem; font-weight: 700; color: var(--black); margin-bottom: .2rem; }
+.sql-point p { font-size: .8rem; line-height: 1.65; color: var(--grey); }
+.code-block {
+  background: var(--black);
+  color: #e6e6e6;
+  border-radius: var(--r-md);
+  padding: 1.25rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  line-height: 1.75;
+  overflow-x: auto;
+  white-space: pre;
+  box-shadow: var(--shadow-md);
+}
+.code-block .c { color: #7d7d7d; }
+.code-caption { font-size: .72rem; color: var(--grey); margin-top: .6rem; }
+
+/* ─── DATA QUALITY ─── */
+.cleaning-section {
+  padding: var(--sec-pad) 0;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp .7s ease forwards .44s;
+}
+.cleaning-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.cleaning-card {
+  padding: 1.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  transition: box-shadow var(--t), transform var(--t);
+}
+.cleaning-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.cleaning-card .tag-row { display: flex; align-items: center; gap: .6rem; margin-bottom: .75rem; }
+.cleaning-card .tag-row i { font-size: 1rem; color: var(--dark-2); }
+.cleaning-card h3 { font-size: .88rem; font-weight: 700; color: var(--black); }
+.cleaning-card p { font-size: .82rem; line-height: 1.7; color: var(--grey); }
+.cleaning-card .before-after {
+  display: flex; align-items: center; gap: .5rem;
+  font-size: .78rem; font-weight: 600; margin-top: .75rem;
+}
+.cleaning-card .before-after .wrong { color: #b03030; text-decoration: line-through; }
+.cleaning-card .before-after .arrow { color: var(--grey); }
+.cleaning-card .before-after .right { color: #2a7a3a; }
+
+/* ─── INSIGHTS ─── */
+.insights-section {
+  padding: var(--sec-pad) 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp .7s ease forwards .46s;
+}
+.insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.insight-card {
+  padding: 1.5rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  transition: box-shadow var(--t), transform var(--t);
+}
+.insight-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.insight-icon { font-size: 1.2rem; color: var(--dark-2); margin-bottom: .75rem; }
+.insight-card h3 { font-size: .88rem; font-weight: 700; color: var(--black); margin-bottom: .5rem; line-height: 1.3; }
+.insight-card p { font-size: .82rem; line-height: 1.65; color: var(--grey); }
+
+/* ─── PROCESS ─── */
+.process-section {
+  padding: var(--sec-pad) 0;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp .7s ease forwards .5s;
+}
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 1.75rem; left: calc(10% + 1rem); right: calc(10% + 1rem);
+  height: 1px; background: var(--border);
+  z-index: 0;
+}
+.step {
+  display: flex; flex-direction: column;
+  align-items: center; text-align: center;
+  gap: .75rem; position: relative; z-index: 1;
+}
+.step-num {
+  width: 3.5rem; height: 3.5rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 50%; font-family: var(--font-display);
+  font-size: 1.2rem; color: var(--black);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+.step h3 { font-size: .82rem; font-weight: 700; color: var(--black); }
+.step p { font-size: .75rem; line-height: 1.6; color: var(--grey); }
+
+/* ─── TECH STACK ─── */
+.stack-section {
+  padding: var(--sec-pad) 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp .7s ease forwards .55s;
+}
+.stack-pills { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.75rem; }
+.stack-pill {
+  display: flex; align-items: center; gap: .4rem;
+  padding: .5rem 1rem;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: .8rem; font-weight: 600; color: var(--dark);
+  transition: all var(--t);
+}
+.stack-pill:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+.stack-pill i { font-size: .75rem; }
+
+/* ─── CTA ─── */
+.cta-section { padding: var(--sec-pad) 0; background: var(--black); text-align: center; }
+.cta-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: var(--white); font-weight: 400;
+  margin-bottom: .75rem;
+}
+.cta-section p { font-size: .88rem; color: #888; line-height: 1.7; max-width: 480px; margin-inline: auto; margin-bottom: 2rem; }
+.cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.btn-white { background: var(--white); color: var(--black); border-color: var(--white); }
+.btn-white:hover { background: var(--grey-light); }
+.btn-ghost { background: transparent; color: var(--white); border-color: #444; }
+.btn-ghost:hover { border-color: var(--white); }
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 1.5rem 2rem;
+  background: var(--black);
+  border-top: 1px solid #1a1a1a;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .75rem;
+}
+footer p { font-size: .75rem; color: #555; }
+.footer-back { font-size: .75rem; color: #555; display: flex; align-items: center; gap: .4rem; transition: color var(--t); }
+.footer-back:hover { color: var(--white); }
+
+/* ─── ANIMATION ─── */
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════════
+   RESPONSIVE
+═══════════════════ */
+@media (max-width: 1024px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .insights-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-steps { grid-template-columns: repeat(3, 1fr); }
+  .process-steps::before { display: none; }
+  .model-grid, .sql-grid { grid-template-columns: 1fr; }
+  .cleaning-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  :root { --sec-pad: 3rem; }
+  .project-hero { padding-top: calc(var(--nav-h) + 2.5rem); padding-bottom: 3rem; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .insights-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .preview-grid { grid-template-columns: 1fr; }
+  .hero-meta { gap: 1rem; }
+}
+
+@media (max-width: 600px) {
+  :root { --sec-pad: 2.5rem; }
+  .navbar { padding-inline: 1rem; }
+  .container { width: min(var(--max-w), 100% - 2rem); }
+  .project-hero { padding-top: calc(var(--nav-h) + 2rem); padding-bottom: 2.5rem; }
+  .project-hero h1 { font-size: 1.75rem; margin-bottom: .85rem; }
+  .project-hero .lead { font-size: .88rem; margin-bottom: 1.5rem; }
+  .project-tag { font-size: .62rem; }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.5rem;
+    padding: 1rem 0;
+  }
+  .meta-label { font-size: .6rem; }
+  .meta-value { font-size: .8rem; }
+  .hero-btns { flex-direction: column; }
+  .hero-btns .btn { width: 100%; justify-content: center; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.5rem; }
+  .kpi-card { padding: 1.1rem 1rem; }
+  .kpi-value { font-size: 1.3rem; }
+  .kpi-label { font-size: .6rem; }
+  .kpi-note { font-size: .68rem; }
+  .section-title { font-size: 1.5rem; margin-bottom: 1.75rem; }
+  .insights-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .insight-card { padding: 1.25rem; }
+  .cleaning-card { padding: 1.1rem; }
+  .model-table th, .model-table td { padding: .6rem .75rem; }
+  .model-table td:first-child { white-space: normal; }
+  .code-block { font-size: .68rem; padding: 1rem; }
+  .process-steps { grid-template-columns: 1fr; gap: 1rem; margin-top: 1.75rem; }
+  .step { flex-direction: row; text-align: left; align-items: flex-start; gap: 1rem; }
+  .step-num { width: 2.5rem; height: 2.5rem; font-size: 1rem; flex-shrink: 0; }
+  .step-content { display: flex; flex-direction: column; gap: .3rem; }
+  .step h3 { font-size: .85rem; }
+  .step p { font-size: .78rem; }
+  .stack-pills { gap: .5rem; margin-top: 1.5rem; }
+  .stack-pill { font-size: .75rem; padding: .45rem .9rem; }
+  .cta-section h2 { font-size: 1.4rem; }
+  .cta-section p { font-size: .82rem; }
+  .cta-btns { flex-direction: column; align-items: stretch; padding-inline: 1rem; }
+  .cta-btns .btn { justify-content: center; }
+  footer { flex-direction: column; align-items: flex-start; padding: 1.25rem 1rem; }
+}
+
+@media (max-width: 380px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .hero-meta { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">Ghifari Zaki</div>
+  <a href="./index.html" class="nav-back">
+    <i class="fas fa-arrow-left"></i> Back to Portfolio
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="project-hero">
+  <div class="container">
+    <div class="project-tag">Data Analysis · PostgreSQL · Power BI</div>
+    <h1>Material Handling Sales &amp; Marketing Dashboard</h1>
+    <p class="lead">A four-page Power BI report on a PostgreSQL star schema, covering sales vs plan, orders and supply, the sales funnel and lost deals, and market coverage. I designed the schema, generated and reconciled the data in SQL, and built the DAX measures and report pages.</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Data</span>
+        <span class="meta-value">Synthetic · PostgreSQL</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Period</span>
+        <span class="meta-value">Jan 2023 – Oct 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tools</span>
+        <span class="meta-value">PostgreSQL · Power BI</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Domain</span>
+        <span class="meta-value">B2B Sales · Material Handling</span>
+      </div>
+    </div>
+    <div class="note-box">
+      <i class="fas fa-circle-info"></i>
+      <span>All data in this project is synthetic and generated for this portfolio. Customer names, branches, and figures do not come from any real company.</span>
+    </div>
+    <div class="hero-btns">
+      <a href="https://github.com/gzxos/material-handling-sales-dashboard" target="_blank" class="btn btn-dark">
+        <i class="fab fa-github"></i> View on GitHub
+      </a>
+      <a href="./assets/Material_Handling_Sales_Dashboard.pbix" class="btn btn-outline">
+        <i class="fas fa-download"></i> Download .pbix
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD PREVIEW -->
+<div class="dashboard-preview">
+  <div class="container">
+    <p class="preview-label">Dashboard Preview</p>
+    <div class="preview-grid">
+      <figure class="shot">
+        <img src="./assets/MHSM1.png" alt="Sales Performance page" loading="lazy">
+        <figcaption>1 · Sales Performance</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./assets/MHSM2.png" alt="Order and Supply page" loading="lazy">
+        <figcaption>2 · Order &amp; Supply</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./assets/MHSM3.png" alt="Sales Funnel and Lost Deal page" loading="lazy">
+        <figcaption>3 · Sales Funnel &amp; Lost Deal</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="./assets/MHSM4.png" alt="Market and Coverage page" loading="lazy">
+        <figcaption>4 · Market &amp; Coverage</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- KPI STRIP -->
+<div class="kpi-section">
+  <div class="container">
+    <p class="section-eyebrow">Key Metrics</p>
+    <h2 class="section-title">At a Glance</h2>
+    <div class="kpi-grid">
+      <div class="kpi-card reveal">
+        <p class="kpi-label">Revenue</p>
+        <p class="kpi-value">Rp4.44T</p>
+        <p class="kpi-note">2026 year to date (to 19 Oct)</p>
+      </div>
+      <div class="kpi-card reveal">
+        <p class="kpi-label">Plan Attainment</p>
+        <p class="kpi-value">93.4%</p>
+        <p class="kpi-note">Revenue vs plan to date</p>
+      </div>
+      <div class="kpi-card reveal">
+        <p class="kpi-label">Win Rate</p>
+        <p class="kpi-value">56.1%</p>
+        <p class="kpi-note">Won ÷ (won + lost), by close date</p>
+      </div>
+      <div class="kpi-card reveal">
+        <p class="kpi-label">Own Market Share</p>
+        <p class="kpi-value">34.7%</p>
+        <p class="kpi-note">Of 4,323 units in operation</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DATA MODEL -->
+<div class="model-section">
+  <div class="container">
+    <p class="section-eyebrow">Database Design</p>
+    <h2 class="section-title">The PostgreSQL Data Model</h2>
+    <div class="model-grid">
+      <div class="model-desc reveal">
+        <p>The data lives in a <strong>star schema</strong> in PostgreSQL: seven dimension tables describing who, what, where, and when, and one fact table per business process. Power BI connects to the schema directly, so every number on the dashboard traces back to a table.</p>
+        <p>Tables carry primary keys and <strong>check constraints</strong> (for example, a fixed list of allowed opportunity statuses), and gross margin is calculated once in a view instead of being repeated in the report.</p>
+        <p>The schema supports four questions: are we on plan, are orders arriving on time, where do deals get lost, and where is the market.</p>
+      </div>
+      <div class="model-table-wrap reveal">
+        <table class="model-table">
+          <thead>
+            <tr><th>Table</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>dim_* (7)</td><td>date, branch, customer, product, product line, sales rep, brand</td></tr>
+            <tr><td>fact_retail_sales</td><td>Invoiced sales lines: revenue, quantity, gross profit</td></tr>
+            <tr><td>fact_sales_plan</td><td>Monthly plan and outlook by branch and product line</td></tr>
+            <tr><td>fact_cpo_order</td><td>Customer purchase orders with planned and actual delivery dates</td></tr>
+            <tr><td>fact_stock_pipeline</td><td>Units on order, on vessel, and in stock, with lead times</td></tr>
+            <tr><td>fact_opportunity</td><td>3,000 sales opportunities with status and stage</td></tr>
+            <tr><td>fact_lost_deal</td><td>825 lost deals with reason, competitor, and price gap</td></tr>
+            <tr><td>fact_uio</td><td>4,444 records of units in operation by customer, brand, and year</td></tr>
+            <tr><td>v_retail_sales_gp</td><td>View: gross margin per sales line</td></tr>
+            <tr><td>ref_parameter</td><td>Targets and other parameters</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SQL ENGINEERING -->
+<div class="sql-section">
+  <div class="container">
+    <p class="section-eyebrow">SQL Work</p>
+    <h2 class="section-title">Changing Data Safely</h2>
+    <div class="sql-grid">
+      <div class="sql-points reveal">
+        <div class="sql-point">
+          <i class="fas fa-scale-balanced"></i>
+          <div>
+            <h3>Reconciliation checks</h3>
+            <p>Every script ends with a check table that compares totals across tables, such as lost deals against lost opportunities, before the data reaches Power BI.</p>
+          </div>
+        </div>
+        <div class="sql-point">
+          <i class="fas fa-box-archive"></i>
+          <div>
+            <h3>Backups and rollback</h3>
+            <p>Each change copies the original rows into a backup schema first, and every script ships with a rollback. Re-running a script never overwrites a backup.</p>
+          </div>
+        </div>
+        <div class="sql-point">
+          <i class="fas fa-dice"></i>
+          <div>
+            <h3>Repeatable generated data</h3>
+            <p>Generated values come from a hash of the row key, so the same script produces the same data on every run.</p>
+          </div>
+        </div>
+        <div class="sql-point">
+          <i class="fas fa-layer-group"></i>
+          <div>
+            <h3>CTEs and window functions</h3>
+            <p>Competitor weights, lost-deal rebuilds, and price references are built with CTEs and window functions instead of procedural loops.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="code-block"><span class="c">-- 1. Reconcile: one lost-deal row per lost opportunity</span>
+SELECT
+  (SELECT COUNT(*) FROM dw.fact_lost_deal)                         AS lost_deal_rows,
+  (SELECT COUNT(*) FROM dw.fact_opportunity WHERE status = 'Lost') AS lost_opportunities;
+
+<span class="c">-- 2. Back up before changing; never overwrite an existing backup</span>
+CREATE SCHEMA IF NOT EXISTS dw_backup;
+CREATE TABLE IF NOT EXISTS dw_backup.fact_opportunity
+  AS TABLE dw.fact_opportunity;
+
+<span class="c">-- 3. Deterministic "random" values: same result on every run</span>
+CREATE FUNCTION pg_temp.u(seed text) RETURNS double precision
+LANGUAGE sql IMMUTABLE AS
+$$ SELECT (hashtext(seed)::bigint + 2147483648) / 4294967296.0 $$;</div>
+        <p class="code-caption">Simplified excerpts from the scripts in the GitHub repository.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DATA QUALITY -->
+<div class="cleaning-section">
+  <div class="container">
+    <p class="section-eyebrow">Where the Numbers Disagreed</p>
+    <h2 class="section-title">Data Quality Challenges</h2>
+    <div class="cleaning-grid">
+      <div class="cleaning-card reveal">
+        <div class="tag-row"><i class="fas fa-link"></i><h3>Lost deals that did not reconcile</h3></div>
+        <p>The lost-deal table and the opportunity table disagreed on how many deals were lost, so win rate and lost value could not both be right. I rebuilt the lost-deal table with one row per lost opportunity and a shared opportunity_id key.</p>
+        <div class="before-after">
+          <span class="wrong">600 rows</span><span class="arrow">→</span><span class="right">825 rows</span>
+        </div>
+      </div>
+      <div class="cleaning-card reveal">
+        <div class="tag-row"><i class="fas fa-clone"></i><h3>Plan counted twice</h3></div>
+        <p>The plan table stores both PLAN and OUTLOOK rows. A measure that summed every row roughly doubled the plan and made branch attainment look wrong. The measures now filter on plan type.</p>
+        <div class="before-after">
+          <span class="wrong">PLAN + OUTLOOK</span><span class="arrow">→</span><span class="right">PLAN only</span>
+        </div>
+      </div>
+      <div class="cleaning-card reveal">
+        <div class="tag-row"><i class="fas fa-camera"></i><h3>A snapshot treated as a flow</h3></div>
+        <p>Units in operation are a snapshot, but summing all years counted the same units four times. The measure now reports the latest selected year, so the "All years" view stays correct.</p>
+        <div class="before-after">
+          <span class="wrong">15,828 units</span><span class="arrow">→</span><span class="right">4,323 units</span>
+        </div>
+      </div>
+      <div class="cleaning-card reveal">
+        <div class="tag-row"><i class="fas fa-calendar-day"></i><h3>A partial month read as a weak month</h3></div>
+        <p>The data ends on 19 October, so October looked like the lowest month and new-customer share seemed to collapse. Partial months are now flagged and left out of the best-month and lowest-month logic and of the trend line.</p>
+      </div>
+      <div class="cleaning-card reveal">
+        <div class="tag-row"><i class="fas fa-hourglass-end"></i><h3>Open deals that never closed</h3></div>
+        <p>Open opportunities from 2023 and 2024 were still marked Cold, Warm, or Hot, which inflated the pipeline and made its age meaningless. Open deals older than 180 days now move to an On Hold status, and the dashboard shows them separately.</p>
+        <div class="before-after">
+          <span class="wrong">626 open</span><span class="arrow">→</span><span class="right">273 active · 893 on hold</span>
+        </div>
+      </div>
+      <div class="cleaning-card reveal">
+        <div class="tag-row"><i class="fas fa-circle-question"></i><h3>Deals without a value</h3></div>
+        <p>Some opportunities had no amount, which hid them from the chase list. They were filled from product reference prices with about 6% variation. The change is scripted, documented, and reversible from the backup.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INSIGHTS -->
+<div class="insights-section">
+  <div class="container">
+    <p class="section-eyebrow">What the Data Revealed</p>
+    <h2 class="section-title">Key Insights</h2>
+    <div class="insights-grid">
+      <div class="insight-card reveal">
+        <div class="insight-icon"><i class="fas fa-bullseye"></i></div>
+        <h3>93% of plan, and a steep last stretch</h3>
+        <p>Revenue is at 93.4% of plan to date. Reaching the full-year plan needs about Rp591bn per month for the rest of the year, above the best month so far (Rp575bn).</p>
+      </div>
+      <div class="insight-card reveal">
+        <div class="insight-icon"><i class="fas fa-tags"></i></div>
+        <h3>Price drives 44% of lost value</h3>
+        <p>Price explains Rp107bn of Rp244bn in lost value. Hanbit Lift is the largest competitor at Rp81bn, about a third of the total.</p>
+      </div>
+      <div class="insight-card reveal">
+        <div class="insight-icon"><i class="fas fa-hourglass-half"></i></div>
+        <h3>36% of the open pipeline is over 90 days old</h3>
+        <p>Of Rp412bn in open pipeline, 36% was created more than 90 days ago. A chase list sorts the oldest deals first, with the next action for each.</p>
+      </div>
+      <div class="insight-card reveal">
+        <div class="insight-icon"><i class="fas fa-truck"></i></div>
+        <h3>85% on time, but about 9 days slow</h3>
+        <p>85% of orders arrive on time, and 128 outstanding units are overdue. Actual lead time runs about 9 days above expected, across all six product lines.</p>
+      </div>
+      <div class="insight-card reveal">
+        <div class="insight-icon"><i class="fas fa-industry"></i></div>
+        <h3>Large sectors with below-average share</h3>
+        <p>Own share is 34.7% overall. Electronics and Metal Fabrication are large markets where share sits below average, and 64 accounts with competitor units have no open opportunity.</p>
+      </div>
+      <div class="insight-card reveal">
+        <div class="insight-icon"><i class="fas fa-map-location-dot"></i></div>
+        <h3>One branch trails the rest</h3>
+        <p>Across 16 branches, plan attainment to date runs from 97% (Semarang) down to 76% (Jambi). Every other branch is between 84% and 97%.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div class="process-section">
+  <div class="container">
+    <p class="section-eyebrow">How It Was Built</p>
+    <h2 class="section-title">Analysis Process</h2>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Business Questions</h3>
+          <p>Defined what a sales and marketing team needs to answer: are we on plan, where do we lose deals, is supply on time, where is the market.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>PostgreSQL Model</h3>
+          <p>Designed a star schema with seven dimensions, a fact table per business process, constraints, and a margin view.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Data and Validation</h3>
+          <p>Generated synthetic data in SQL, then reconciled totals between tables. Every change is scripted, backed up, and reversible.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Power BI Model and DAX</h3>
+          <p>Connected to PostgreSQL, set up relationships including inactive date roles, and wrote measures for plan attainment, win rate, aging, and share.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Design and Review</h3>
+          <p>Built four pages, then reviewed each one: fixed misleading charts, flagged partial periods, and rewrote titles to state the finding.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TECH STACK -->
+<div class="stack-section">
+  <div class="container">
+    <p class="section-eyebrow">Built With</p>
+    <h2 class="section-title">Tools &amp; Technologies</h2>
+    <div class="stack-pills">
+      <div class="stack-pill"><i class="fas fa-database"></i> PostgreSQL</div>
+      <div class="stack-pill"><i class="fas fa-table"></i> pgAdmin</div>
+      <div class="stack-pill"><i class="fas fa-terminal"></i> SQL (CTEs, window functions)</div>
+      <div class="stack-pill"><i class="fas fa-chart-pie"></i> Power BI</div>
+      <div class="stack-pill"><i class="fas fa-code"></i> DAX</div>
+      <div class="stack-pill"><i class="fab fa-github"></i> GitHub</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="container">
+    <h2>Want to explore the full dashboard?</h2>
+    <p>Download the .pbix file and open it in Power BI Desktop to use the filters, or read the SQL scripts on GitHub.</p>
+    <div class="cta-btns">
+      <a href="./assets/Material_Handling_Sales_Dashboard.pbix" class="btn btn-white">
+        <i class="fas fa-download"></i> Download .pbix File
+      </a>
+      <a href="https://github.com/gzxos/material-handling-sales-dashboard" target="_blank" class="btn btn-ghost">
+        <i class="fab fa-github"></i> View GitHub Repo
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Ghifari Zaki. All Rights Reserved.</p>
+  <a href="./index.html" class="footer-back">
+    <i class="fas fa-arrow-left"></i> Back to Portfolio
+  </a>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => { entry.target.classList.add('visible'); }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+  window.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
+</script>
+</body>
+</html>
